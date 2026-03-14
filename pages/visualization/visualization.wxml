@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="section">
+    <text class="section-title">数据可视化</text>
+    
+    <view class="action-buttons">
+      <button class="btn primary" bindtap="getVectorVisualization">向量分布</button>
+      <button class="btn secondary" bindtap="getDataStatistics">数据统计</button>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{vectorData}}">
+    <text class="section-title">向量分布可视化</text>
+    <view class="visualization-info">
+      <text class="info-item">总点数: {{vectorData.points.length}}</text>
+      <text class="info-item">解释方差: {{vectorData.total_variance * 100}}%</text>
+    </view>
+    <view class="visualization-container">
+      <canvas canvas-id="vectorCanvas" style="width: 100%; height: 400rpx; background-color: #f8f8f8;"></canvas>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{dataStats}}">
+    <text class="section-title">数据统计</text>
+    <view class="stats-info">
+      <text class="info-item">总记录数: {{dataStats.total_records}}</text>
+      <text class="info-item">总列数: {{dataStats.total_columns}}</text>
+    </view>
+    
+    <view class="stats-section" wx:if="{{dataStats.numeric_stats}}">
+      <text class="section-subtitle">数值列统计</text>
+      <view class="stats-list">
+        <view class="stat-item" wx:for="{{Object.keys(dataStats.numeric_stats)}}" wx:key="index">
+          <text class="stat-name">{{item}}</text>
+          <view class="stat-details">
+            <text class="detail-item">最小值: {{dataStats.numeric_stats[item].min}}</text>
+            <text class="detail-item">最大值: {{dataStats.numeric_stats[item].max}}</text>
+            <text class="detail-item">平均值: {{dataStats.numeric_stats[item].mean}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="stats-section" wx:if="{{dataStats.categorical_stats}}">
+      <text class="section-subtitle">类别分布</text>
+      <view class="stats-list">
+        <view class="stat-item" wx:for="{{Object.keys(dataStats.categorical_stats)}}" wx:key="index">
+          <text class="stat-name">{{item}}</text>
+          <view class="category-details">
+            <text class="detail-item" wx:for="{{Object.keys(dataStats.categorical_stats[item])}}" wx:key="catIndex" wx:for-item="catItem">
+              {{catItem}}: {{dataStats.categorical_stats[item][catItem]}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="empty" wx:if="{{!loading && !vectorData && !dataStats}}">
+    <text>请选择可视化类型</text>
+  </view>
+</view>

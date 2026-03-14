@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="header">
+    <text class="title">语义检索系统</text>
+  </view>
+  
+  <view class="search-section">
+    <view class="search-bar">
+      <input 
+        class="search-input" 
+        placeholder="请输入搜索关键词" 
+        bindinput="onInput" 
+        value="{{searchQuery}}"
+      />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+  
+  <view class="crawler-section">
+    <button class="crawler-btn" bindtap="onCrawl">爬虫搜索</button>
+    <text class="crawler-hint">获取在线相关数据</text>
+  </view>
+  
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">历史搜索</text>
+      <button class="btn small" bindtap="clearHistory">清空历史</button>
+    </view>
+    <view class="tag-cloud">
+      <view class="tag-item" wx:for="{{history}}" wx:key="index" bindtap="onTagClick" data-query="{{item.query}}">
+        <text class="tag-text">{{item.query}}</text>
+        <button class="tag-delete" bindtap="onTagDelete" data-id="{{item.id}}">×</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="results-section" wx:if="{{results.length > 0}}">
+    <text class="results-title">搜索结果 ({{results.length}})</text>
+    <scroll-view class="results-list" scroll-y>
+      <view class="result-item" wx:for="{{results}}" wx:key="index">
+        <text class="result-score">相似度: {{item.confidence}}</text>
+        <view class="result-content-container">
+          <text class="result-content">{{item.data['content (Content)'] || item.data.content || JSON.stringify(item.data)}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <text>搜索中...</text>
+  </view>
+  
+  <view class="empty" wx:if="{{!loading && results.length === 0 && !crawlerResults && searchQuery}}">
+    <text>暂无搜索结果</text>
+  </view>
+  
+  <view class="crawler-results" wx:if="{{crawlerResults}}">
+    <text class="results-title">爬虫搜索结果 ({{crawlerResults.total_results}})</text>
+    <scroll-view class="results-list" scroll-y>
+      <view class="result-item" wx:for="{{crawlerResults.results}}" wx:key="index">
+        <text class="result-score">来源: {{item.source}}</text>
+        <text class="result-title">{{item.title}}</text>
+        <text class="result-content">{{item.snippet}}</text>
+        <text class="result-url">{{item.url}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

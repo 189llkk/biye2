@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="login-box">
+    <view class="logo">
+      <text class="logo-icon">🔍</text>
+      <text class="logo-text">语义检索系统</text>
+    </view>
+    
+    <text class="welcome-text">欢迎回来！</text>
+    
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">登录方式</text>
+      <view class="divider-line"></view>
+    </view>
+    
+    <view class="form">
+      <view class="form-item">
+        <input 
+          class="input" 
+          placeholder="用户名" 
+          bindinput="onUsernameInput" 
+          value="{{username}}"
+        />
+      </view>
+      
+      <view class="form-item">
+        <input 
+          class="input" 
+          placeholder="密码" 
+          bindinput="onPasswordInput" 
+          value="{{password}}"
+          password
+        />
+      </view>
+      
+      <view class="form-options">
+        <view class="remember-password">
+          <checkbox bindchange="onRememberPassword" checked="{{rememberPassword}}" />
+          <text>记住我</text>
+        </view>
+        <text class="forgot-password" bindtap="onForgotPassword">忘记密码？</text>
+      </view>
+      
+      <button class="login-btn" bindtap="onLogin">登录</button>
+      
+      <button class="social-btn wechat-btn" bindtap="onWechatLogin">
+        <text class="social-icon">💬</text>
+        <text class="social-text">微信一键登录</text>
+      </button>
+      
+      <view class="signup-link">
+        <text>还没有账号？</text>
+        <text class="signup-text" bindtap="onSignUp">注册</text>
+      </view>
+      
+      <view class="error-message" wx:if="{{errorMessage}}">
+        <text>{{errorMessage}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <text>Signing in...</text>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="section">
+    <text class="section-title">搜索历史</text>
+    
+    <view class="action-buttons">
+      <button class="btn secondary" bindtap="clearHistory">清空历史</button>
+      <button class="btn primary" bindtap="getHistoryStats">查看统计</button>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{history.length > 0}}">
+    <text class="section-title">历史记录</text>
+    <scroll-view class="history-list" scroll-y>
+      <view class="history-item" wx:for="{{history}}" wx:key="index">
+        <view class="history-header">
+          <text class="history-query">{{item.query}}</text>
+          <text class="history-time">{{formatTime(item.timestamp)}}</text>
+        </view>
+        <view class="history-info">
+          <text class="history-type">{{item.is_batch ? '批量查询' : '单条查询'}}</text>
+          <text class="history-results">结果: {{item.result_count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="section" wx:if="{{stats}}">
+    <text class="section-title">历史统计</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.total_searches}}</text>
+        <text class="stat-label">总搜索次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.total_results}}</text>
+        <text class="stat-label">总结果数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.avg_results_per_search.toFixed(1)}}</text>
+        <text class="stat-label">平均结果数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.batch_searches}}</text>
+        <text class="stat-label">批量查询</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="empty" wx:if="{{!loading && history.length === 0 && !stats}}">
+    <text>暂无搜索历史</text>
+  </view>
+</view>

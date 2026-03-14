@@ -1,0 +1,114 @@
+<view class="container">
+  <view class="section">
+    <text class="section-title">数据源管理</text>
+    
+    <view class="data-status" wx:if="{{dataInfo}}">
+      <view class="status-item">
+        <text class="status-label">状态:</text>
+        <text class="status-value">{{dataInfo.status === 'ready' ? '已就绪' : '未就绪'}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">记录数:</text>
+        <text class="status-value">{{dataInfo.total_records}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">列数:</text>
+        <text class="status-value">{{dataInfo.columns ? dataInfo.columns.length : 0}}</text>
+      </view>
+    </view>
+    
+    <view class="data-source-section">
+      <text class="section-subtitle">数据源选择</text>
+      
+      <view class="source-option-row">
+        <button class="btn primary" bindtap="selectLocalFile">选择本地文件</button>
+        <button class="btn secondary" bindtap="loadFromUrl">从链接加载</button>
+      </view>
+      <text class="option-hint">从本地选择csv/json/excel等文件</text>
+      
+      <view class="source-option">
+        <input 
+          class="url-input" 
+          placeholder="输入数据集链接" 
+          bindinput="onUrlInput" 
+          value="{{dataUrl}}"
+        />
+      </view>
+    </view>
+    
+    <view class="action-buttons">
+      <button class="btn secondary" bindtap="disconnectData">断开数据</button>
+      <button class="btn primary" bindtap="exportData">导出数据</button>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">在线数据集</text>
+    
+    <view class="online-dataset-section">
+      <view class="search-bar">
+        <input 
+          class="search-input" 
+          placeholder="输入数据集关键字" 
+          bindinput="onDatasetKeywordInput" 
+          value="{{datasetKeyword}}"
+        />
+        <button class="search-btn" bindtap="searchOnlineDatasets">搜索</button>
+      </view>
+      <text class="option-hint">搜索并下载热门数据集</text>
+    </view>
+    
+    <view class="online-dataset-list" wx:if="{{onlineDatasets.length > 0}}">
+      <scroll-view class="dataset-items" scroll-y>
+        <view class="dataset-item" wx:for="{{onlineDatasets}}" wx:key="index">
+          <view class="dataset-info">
+            <text class="dataset-name">{{item.name}}</text>
+            <text class="dataset-meta">下载量: {{item.downloads}} | 访问量: {{item.views}}</text>
+            <text class="dataset-description">{{item.description}}</text>
+          </view>
+          <button class="btn mini primary" bindtap="downloadDataset" data-index="{{index}}">下载</button>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">数据仓库</text>
+    
+    <view class="repo-section">
+      <button class="btn secondary" bindtap="getRepoData">查看仓库数据</button>
+      <text class="repo-hint">查看已清洗并存储在仓库中的数据</text>
+    </view>
+    
+    <view class="repo-list" wx:if="{{repoData.length > 0}}">
+      <scroll-view class="repo-items" scroll-y>
+        <view class="repo-item" wx:for="{{repoData}}" wx:key="index">
+          <text class="repo-item-name">{{item.name}}</text>
+          <text class="repo-item-size">{{item.size}} 记录</text>
+          <button class="btn mini" bindtap="loadRepoData" data-index="{{index}}">加载</button>
+          <button class="btn mini danger" bindtap="deleteRepoData" data-index="{{index}}">删除</button>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+
+  
+  <view class="section" wx:if="{{dataPreview.length > 0}}">
+    <text class="section-title">数据预览</text>
+    <scroll-view class="preview-list" scroll-y>
+      <view class="preview-item" wx:for="{{dataPreview}}" wx:key="index">
+        <text class="preview-index">{{index + 1}}</text>
+        <text class="preview-content">{{JSON.stringify(item)}}</text>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="empty" wx:if="{{!loading && !dataInfo}}">
+    <text>请加载数据源</text>
+  </view>
+</view>
